@@ -3,7 +3,7 @@ import { OpenAIProvider } from './openai'
 import { GeminiProvider } from './gemini'
 import { GrokProvider } from './grok'
 import { AIProviderConfig } from '@/lib/store'
-import { ChatResponse, Message } from './base'
+import type { ChatResponse, Message } from './types'
 
 export function createProvider(config: AIProviderConfig) {
   switch (config.provider) {
@@ -53,4 +53,4 @@ export async function chatWithProvider(
   return provider.chat(message, history, imageData)
 }
 
-export { ChatResponse, Message }
+export type { ChatResponse, Message }
