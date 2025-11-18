@@ -61,7 +61,12 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
 
   const handleAISave = () => {
     try {
-      const headers = JSON.parse(aiForm.n8nHeaders)
+      // Only parse headers if provider is N8N
+      let headers = {}
+      if (aiForm.provider === 'n8n' && aiForm.n8nHeaders.trim()) {
+        headers = JSON.parse(aiForm.n8nHeaders)
+      }
+
       updateAIConfig({
         provider: aiForm.provider as any,
         n8nWebhook: aiForm.n8nWebhook,
@@ -242,7 +247,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                     <Label htmlFor="n8nWebhook">Webhook URL</Label>
                     <Input
                       id="n8nWebhook"
-                      type="password"
+                      type="url"
                       value={aiForm.n8nWebhook}
                       onChange={(e) =>
                         setAiForm({ ...aiForm, n8nWebhook: e.target.value })
